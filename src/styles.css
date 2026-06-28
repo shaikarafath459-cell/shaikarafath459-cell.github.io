@@ -1,0 +1,251 @@
+:root {
+  --bg-a: #070f1c;
+  --bg-b: #101f38;
+  --panel: rgba(7, 16, 30, 0.62);
+  --line: rgba(143, 204, 255, 0.24);
+  --text: #e8f3ff;
+  --muted: #9eb3c9;
+  --accent: #7df8cf;
+  --hot: #ff866e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 18%, #1a3560 0%, transparent 40%),
+    radial-gradient(circle at 82% 12%, #4f2f4a 0%, transparent 42%),
+    linear-gradient(145deg, var(--bg-a), var(--bg-b));
+}
+
+.app-shell {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  padding: 1.4rem 0 2rem;
+  position: relative;
+}
+
+.ambient {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ambient-left {
+  width: 260px;
+  height: 260px;
+  background: rgba(125, 248, 207, 0.3);
+  left: -90px;
+  top: 15%;
+}
+
+.ambient-right {
+  width: 320px;
+  height: 320px;
+  background: rgba(255, 134, 110, 0.22);
+  right: -100px;
+  bottom: 12%;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(9px);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.hero {
+  padding: 2.1rem;
+  animation: slideIn 0.75s ease;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0.4rem 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 760px;
+  font-size: 1.08rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.chips span {
+  border: 1px solid var(--line);
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: #d8e9ff;
+}
+
+.photo-wrap {
+  width: min(320px, 100%);
+  aspect-ratio: 4 / 5;
+  margin-left: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(125, 248, 207, 0.4);
+  background: linear-gradient(165deg, rgba(125, 248, 207, 0.12), rgba(255, 134, 110, 0.12));
+  padding: 0.45rem;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+}
+
+.profile-photo,
+.photo-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+}
+
+.profile-photo {
+  object-fit: cover;
+  display: block;
+}
+
+.photo-fallback {
+  display: grid;
+  place-items: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(5, 12, 26, 0.85);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.profile,
+.education,
+.skills,
+.project,
+.extras,
+.contact {
+  padding: 1.2rem;
+}
+
+.profile,
+.project,
+.contact {
+  grid-column: 1 / -1;
+}
+
+.timeline article {
+  padding: 0.75rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.timeline article:last-child {
+  border-bottom: none;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.65rem;
+}
+
+.skill-grid article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.72rem;
+  background: rgba(9, 22, 41, 0.68);
+}
+
+.stack {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tri-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tri-grid article {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+}
+
+p,
+li {
+  color: #d9e7f7;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-wrap {
+    width: min(300px, 100%);
+    margin: 0;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tri-grid {
+    grid-template-columns: 1fr;
+  }
+}
